@@ -10,7 +10,7 @@
 
 ## English
 
-A chess variant played in the browser. Each side starts with only a **King**. Collect resources, **summon** new pieces next to your King, and **capture the enemy King** to win. Play against the AI or with 2 players on one device.
+A chess variant played in the browser. Each side starts with only a **King**. Collect resources, **summon** new pieces next to your King, and **capture the enemy King** to win. Play against the AI, with 2 players on one device, or online with a friend.
 
 ### Goal
 
@@ -57,7 +57,8 @@ Win by **capturing the enemy King**, or by **checkmate** (see below).
 
 ### Game modes
 
-- **Opponent:** play against the AI, or 2 players on one device.
+- **Opponent:** play against the AI, 2 players on one device, or **online** with a friend.
+- **Online:** one player picks *Create room* and sends the 5-letter code (or the invite link) to a friend, who picks *Join room* or just opens the link. The host picks the sides and their Balance settings apply to both players. After a game, if both press *Rematch*, a new game starts with sides swapped. Online play connects the two browsers directly (WebRTC via PeerJS), so there is no account and no game server.
 - **Your side:** White (moves first) or Black.
 - **AI difficulty** (how many moves it looks ahead): ★ (1), ★★ (2), ★★★ (3), ★★★★ (6), ★★★★★ (10). Higher levels may take a few seconds per move.
 - **Board theme:** 4 color themes. Language: Vietnamese or English (flag buttons).
@@ -66,7 +67,7 @@ Win by **capturing the enemy King**, or by **checkmate** (see below).
 
 ## Tiếng Việt
 
-Một biến thể cờ vua chơi trên trình duyệt. Mỗi bên bắt đầu chỉ với **1 Vua**. Hãy thu thập tài nguyên, **triệu hồi** quân mới ngay cạnh Vua và **ăn Vua đối phương** để thắng. Chơi với AI hoặc 2 người chung một máy.
+Một biến thể cờ vua chơi trên trình duyệt. Mỗi bên bắt đầu chỉ với **1 Vua**. Hãy thu thập tài nguyên, **triệu hồi** quân mới ngay cạnh Vua và **ăn Vua đối phương** để thắng. Chơi với AI, 2 người chung một máy, hoặc online với bạn bè.
 
 ### Mục tiêu
 
@@ -113,7 +114,8 @@ Thắng bằng cách **ăn Vua đối phương**, hoặc **chiếu hết** (xem 
 
 ### Chế độ chơi
 
-- **Đối thủ:** chơi với AI, hoặc 2 người chung một máy.
+- **Đối thủ:** chơi với AI, 2 người chung một máy, hoặc **chơi online** với bạn bè.
+- **Chơi online:** một người chọn *Tạo phòng* rồi gửi mã 5 ký tự (hoặc link mời) cho bạn, người kia chọn *Vào phòng* hoặc mở thẳng link. Chủ phòng chọn bên cầm quân, luật Cân bằng của chủ phòng áp dụng cho cả hai. Hết ván, nếu cả hai bấm *Chơi lại* thì ván mới bắt đầu và hai bên đổi màu quân. Hai trình duyệt nối thẳng với nhau (WebRTC qua PeerJS), không cần tài khoản hay game server.
 - **Bạn cầm quân:** Trắng (đi trước) hoặc Đen.
 - **Độ khó của AI** (số nước AI tính trước): ★ (1), ★★ (2), ★★★ (3), ★★★★ (6), ★★★★★ (10). Mức cao có thể mất vài giây mỗi nước.
 - **Màu bàn cờ:** 4 theme. Ngôn ngữ: Tiếng Việt hoặc English (nút cờ).

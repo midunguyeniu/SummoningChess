@@ -248,6 +248,24 @@ kbd{background:#3a2c18;border:1px solid var(--line);border-radius:5px;padding:1p
 @media (max-width:600px){#segLevel{justify-content:center}#segLevel button{flex:0 0 calc((100% - 16px) / 3)}}   /* điện thoại: 3 sao ở dòng trên, 4-5 sao xuống dòng dưới, cùng cỡ và canh giữa */
 .seg button:disabled{cursor:not-allowed;pointer-events:none}
 .seg button.on{background:var(--gold);color:#3a2a00;border-color:var(--gold)}
+/* chơi online */
+#netOpts.off,#levelOpts.off{opacity:.28;filter:grayscale(1)}
+#netOpts.off .seg button.on{background:#3a2c18;color:var(--text);border-color:var(--line)}
+#levelOpts.off #segLevel button,#levelOpts.off #segLevel button.on{border-color:var(--line);background:#3a2c18;color:var(--text);text-shadow:none}
+.netrow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.netrow .seg{flex:2 1 260px}
+#joinCode{flex:1 1 140px;min-width:0;background:#1a130b;color:var(--text);border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:18px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+#joinCode::placeholder{letter-spacing:normal;font-weight:600;font-size:14px;color:var(--muted);text-transform:none}
+#joinCode:disabled{opacity:.35}
+#joinCode:focus{outline:none;border-color:var(--gold)}
+#mNet .card{max-width:460px;text-align:center}
+#mNet .foot{justify-content:center}
+.netcode{font-size:44px;font-weight:900;letter-spacing:.22em;padding-left:.22em;color:var(--gold);margin:4px 0 12px;font-variant-numeric:tabular-nums;user-select:all}
+.netlink{display:flex;gap:8px}
+.netlink input{flex:1;min-width:0;background:#1a130b;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:13px}
+#netMsg{color:var(--muted);margin:14px 0 0}
+#goNet{margin:-8px 0 14px}
+#goNet:empty{display:none}
 
 /* portrait / mobile */
 body.portrait .top{margin-bottom:8px}
@@ -305,6 +323,7 @@ body.portrait .cbox{flex:0 0 calc((100% - 16px) / 3);min-width:0}
         <div class="go-card">
           <h2 id="goTitle"></h2>
           <p id="goSub"></p>
+          <p class="note" id="goNet"></p>
           <div class="row">
             <button class="btn primary" id="goNew" data-i18n="b_new">Ván mới</button>
             <button class="btn" id="goView" data-i18n="b_view">Xem bàn cờ</button>
@@ -350,13 +369,23 @@ body.portrait .cbox{flex:0 0 calc((100% - 16px) / 3);min-width:0}
   <div class="card">
     <h2 data-i18n="m_title">Ván mới</h2>
     <h3 data-i18n="m_vs">Đối thủ</h3>
-    <div class="seg" id="segVs"><button data-v="bot" data-i18n="m_bot">Chơi với AI</button><button data-v="pvp" data-i18n="m_pvp">2 người (chung máy)</button></div>
+    <div class="seg" id="segVs"><button data-v="bot" data-i18n="m_bot">Chơi với AI</button><button data-v="pvp" data-i18n="m_pvp">2 người (chung máy)</button><button data-v="online" data-i18n="m_online">Chơi online</button></div>
+    <div id="netOpts">
+      <h3 data-i18n="m_net">Phòng online</h3>
+      <div class="netrow">
+        <div class="seg" id="segNet"><button data-v="create" data-i18n="m_create">Tạo phòng</button><button data-v="join" data-i18n="m_join">Vào phòng</button></div>
+        <input id="joinCode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </div>
+      <p class="note" id="netNote"></p>
+    </div>
     <div id="botOpts">
       <h3 data-i18n="m_side">Bạn cầm quân</h3>
       <div class="seg" id="segSide"><button data-v="white" data-i18n="m_white">Trắng (đi trước)</button><button data-v="black" data-i18n="m_black">Đen (đi sau)</button></div>
-      <h3 data-i18n="m_level">Độ khó của AI</h3>
-      <div class="seg" id="segLevel"><button data-v="easy" data-i18n="lvl_easy">★</button><button data-v="normal" data-i18n="lvl_normal">★★</button><button data-v="hard" data-i18n="lvl_hard">★★★</button><button data-v="expert" data-i18n="lvl_expert">★★★★</button><button data-v="master" data-i18n="lvl_master">★★★★★</button></div>
-      <p class="note" id="levelNote"></p>
+      <div id="levelOpts">
+        <h3 data-i18n="m_level">Độ khó của AI</h3>
+        <div class="seg" id="segLevel"><button data-v="easy" data-i18n="lvl_easy">★</button><button data-v="normal" data-i18n="lvl_normal">★★</button><button data-v="hard" data-i18n="lvl_hard">★★★</button><button data-v="expert" data-i18n="lvl_expert">★★★★</button><button data-v="master" data-i18n="lvl_master">★★★★★</button></div>
+        <p class="note" id="levelNote"></p>
+      </div>
     </div>
     <h3 data-i18n="m_theme">Màu bàn cờ</h3>
     <div class="seg" id="segTheme"></div>
@@ -364,6 +393,18 @@ body.portrait .cbox{flex:0 0 calc((100% - 16px) / 3);min-width:0}
       <button class="btn" id="modeCancel" data-i18n="cancel">Huỷ</button>
       <button class="btn primary" id="modeStart" data-i18n="m_start">Bắt đầu ván mới</button>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="mNet" hidden>
+  <div class="card">
+    <h2 id="netTitle"></h2>
+    <div id="netCodeBox" hidden>
+      <div class="netcode" id="netCode"></div>
+      <div class="netlink"><input id="netLink" readonly><button class="btn" id="netCopy" data-i18n="n_copy">Chép link</button></div>
+    </div>
+    <p id="netMsg"></p>
+    <div class="foot"><button class="btn" id="netCancel" data-i18n="cancel">Huỷ</button></div>
   </div>
 </div>
 
@@ -500,7 +541,26 @@ vi: {
   l_new_bot: "Ván mới — bạn cầm {0}, AI cầm {1} ({2}). Trắng đi trước.", l_new_pvp: "Ván mới — 2 người. Trắng đi trước.",
   l_eatres: "{0} ăn 1 {1}", l_cap: "{0} ăn {1}", l_resp: " → sinh lại {0} trên bàn", l_move: "{0} di chuyển",
   l_kcap: "{0} ăn {1} — {2} thắng!", l_mate: "Chiếu hết — {0} thắng!", l_summon: "{0} triệu hồi {1} (−{2})",
-  l_skip: "{0} không còn nước đi — bỏ lượt", l_draw: "Hoà — không bên nào còn nước đi."
+  l_skip: "{0} không còn nước đi — bỏ lượt", l_draw: "Hoà — không bên nào còn nước đi.",
+  m_online: "Chơi online", m_net: "Phòng online", m_create: "Tạo phòng", m_join: "Vào phòng", m_code_ph: "Mã phòng",
+  m_net_create: "Bạn chọn bên cầm quân ở dưới. Luật Cân bằng của bạn áp dụng cho cả hai người.",
+  m_net_join: "Nhập mã phòng bạn bè gửi, hoặc mở thẳng link mời của họ.",
+  n_title_host: "Phòng của bạn", n_title_join: "Vào phòng", n_title_err: "Không kết nối được",
+  n_connecting: "Đang kết nối…", n_wait: "Gửi mã hoặc link này cho bạn bè. Đang chờ đối thủ vào phòng…",
+  n_joining: "Đang vào phòng {0}…", n_copy: "Chép link", n_copied: "Đã chép!", n_close: "Đóng",
+  n_err_code: "Mã phòng gồm 5 ký tự, bạn kiểm tra lại nhé.",
+  n_err_nopeer: "Không tìm thấy phòng {0}. Mã có thể sai, hoặc chủ phòng đã đóng phòng.",
+  n_err_full: "Phòng này đã đủ 2 người.",
+  n_err_version: "Hai máy đang chạy hai phiên bản game khác nhau. Tải lại trang (Ctrl+F5) ở cả hai máy rồi thử lại.",
+  n_err_lib: "Không tải được thư viện kết nối PeerJS. Kiểm tra mạng rồi thử lại.",
+  n_err_timeout: "Chờ quá lâu mà không nối được tới chủ phòng. Mạng của một trong hai bên có thể đang chặn kết nối.",
+  n_err_desync: "Hai máy bị lệch trạng thái ván cờ nên ván online đã dừng.",
+  n_err_net: "Lỗi kết nối ({0}). Thử lại sau ít phút.",
+  role_opp: "ĐỐI THỦ", st_remote: "<b>Lượt đối thủ ({0})</b> · đang chờ đối thủ đi…",
+  st_left: "<b>{0} thắng</b> · đối thủ đã rời phòng.", st_aborted: "<b>Ván online đã dừng</b> · mất kết nối hoặc lệch trạng thái.",
+  go_opp: "ĐỐI THỦ THẮNG!", go_aborted: "VÁN ĐÃ DỪNG", gs_left: "Đối thủ đã rời phòng ở nước thứ {0}.", gs_aborted: "Ván online bị dừng giữa chừng.",
+  go_rematch: "Chơi lại", go_rm_wait: "Đã mời chơi lại, đang chờ đối thủ đồng ý…", go_rm_them: "Đối thủ muốn chơi lại! Bấm Chơi lại để bắt đầu (hai bên đổi màu quân).",
+  l_new_online: "Ván online, bạn cầm {0}. Trắng đi trước.", l_left: "Đối thủ đã rời phòng.", l_rm_them: "Đối thủ mời chơi lại."
 },
 en: {
   title: "Summoning Chess", brand: "Summoning Chess",
@@ -547,7 +607,26 @@ en: {
   l_new_bot: "New game — you play {0}, the AI plays {1} ({2}). White moves first.", l_new_pvp: "New game — 2 players. White moves first.",
   l_eatres: "{0} collects 1 {1}", l_cap: "{0} captures {1}", l_resp: " → {0} respawn on the board", l_move: "{0} moves",
   l_kcap: "{0} captures {1} — {2} wins!", l_mate: "Checkmate — {0} wins!", l_summon: "{0} summons {1} (−{2})",
-  l_skip: "{0} has no moves left — turn skipped", l_draw: "Draw — neither side has any moves left."
+  l_skip: "{0} has no moves left — turn skipped", l_draw: "Draw — neither side has any moves left.",
+  m_online: "Play online", m_net: "Online room", m_create: "Create room", m_join: "Join room", m_code_ph: "Room code",
+  m_net_create: "Pick your side below. Your Balance settings apply to both players.",
+  m_net_join: "Enter the room code your friend sent you, or just open their invite link.",
+  n_title_host: "Your room", n_title_join: "Joining room", n_title_err: "Could not connect",
+  n_connecting: "Connecting…", n_wait: "Send this code or link to a friend. Waiting for an opponent to join…",
+  n_joining: "Joining room {0}…", n_copy: "Copy link", n_copied: "Copied!", n_close: "Close",
+  n_err_code: "Room codes have 5 characters, please check it again.",
+  n_err_nopeer: "Room {0} was not found. The code may be wrong, or the host has closed the room.",
+  n_err_full: "This room already has 2 players.",
+  n_err_version: "The two devices are running different versions of the game. Reload the page (Ctrl+F5) on both and try again.",
+  n_err_lib: "Could not load the PeerJS connection library. Check your network and try again.",
+  n_err_timeout: "Timed out connecting to the host. One of the networks may be blocking the connection.",
+  n_err_desync: "The two devices got out of sync, so the online game was stopped.",
+  n_err_net: "Connection error ({0}). Try again in a few minutes.",
+  role_opp: "OPPONENT", st_remote: "<b>Opponent's turn ({0})</b> · waiting for their move…",
+  st_left: "<b>{0} wins</b> · the opponent left the room.", st_aborted: "<b>Online game stopped</b> · connection lost or out of sync.",
+  go_opp: "OPPONENT WINS!", go_aborted: "GAME STOPPED", gs_left: "Your opponent left the room on move {0}.", gs_aborted: "The online game was stopped midway.",
+  go_rematch: "Rematch", go_rm_wait: "Rematch requested, waiting for your opponent…", go_rm_them: "Your opponent wants a rematch! Press Rematch to start (sides are swapped).",
+  l_new_online: "Online game, you play {0}. White moves first.", l_left: "Your opponent left the room.", l_rm_them: "Your opponent asked for a rematch."
 }
 };
 let LANG = "vi";
@@ -597,8 +676,10 @@ let CONFIG = clone(CONFIG_DEFAULT);
 /* vân gỗ rất nhẹ phủ lên ô cờ (chỉ theme gỗ): sọc dọc mảnh + chuyển sáng tối từ trên xuống */
 const WOOD_GRAIN = "repeating-linear-gradient(90deg, rgba(0,0,0,.055) 0 2px, rgba(255,255,255,.045) 2px 5px, rgba(0,0,0,.03) 5px 9px, rgba(255,255,255,.03) 9px 12px), linear-gradient(180deg, rgba(255,255,255,.07), rgba(0,0,0,.07))";
 const THEMES = { "1": { name: "Theme 1", d: "#613E3E", l: "#885C4F" }, "2": { name: "Theme 2", d: "#729053", l: "#E6E6CA" }, "3": { name: "Theme 3", d: "#B58963", l: "#EFDAB6" }, "4": { name: "Theme 4", d: "#4A4948", l: "#696868" } };
-let MODE = { vs: "bot", human: "white", level: "normal", theme: "1" };      // vs: "bot" | "pvp"
+let MODE = { vs: "bot", human: "white", level: "normal", theme: "1", net: "create", code: "" };      // vs: "bot" | "pvp" | "online"; net: "create" | "join"
 const isBot = color => MODE.vs === "bot" && color !== MODE.human;
+const isRemote = color => MODE.vs === "online" && color !== MODE.human;   // bên do người ở máy kia điều khiển
+const isLocal = color => !isBot(color) && !isRemote(color);               // bên người ngồi trước máy này được bấm
 
 /* ---------- TRẠNG THÁI ---------- */
 let B, pieces, nextId, inv, turn, over, sel, moves, summon, sumTargets, last, move, logs, threat, mate, overDismissed;
@@ -624,7 +705,11 @@ const ico = k => `<img src="${RES_IMG[k]}" alt="${RES_NAME[k]}">`;
 const costHTML = cost => RES.filter(k => cost[k]).map(k => `${cost[k] > 1 ? cost[k] + "× " : ""}${ico(k)}`).join(" ");
 
 /* ---------- KHỞI TẠO VÁN ---------- */
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* Ngẫu nhiên có seed (mulberry32), chỉ dùng cho phần ngẫu nhiên của luật (rải tài nguyên). Chơi online hai máy dùng chung seed nên rải giống hệt nhau. */
+function mulberry32(a) { return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const randSeed = () => (Math.random() * 4294967296) >>> 0;
+let rng = Math.random;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function addPiece(type, color, r, c) {
   const pc = { id: nextId++, type, color, r, c, moved: false };
   pieces.set(pc.id, pc); B[r][c].p = pc; return pc;
@@ -648,14 +733,17 @@ function applyTheme() {
 /* newGame(true) = chỉ dựng bàn trống (lúc mới mở game): chưa đặt Vua, chưa rải tài nguyên, chưa cho máy đi. */
 let started = false;
 let PENDING = null;   // cân bằng đã chỉnh nhưng chưa áp dụng: chờ ván hiện tại kết thúc hoặc bấm Ván mới
-function newGame(blank) {
-  if (PENDING) { CONFIG = PENDING; PENDING = null; }
+/* opt.seed: seed rải tài nguyên (online: chủ phòng tạo, hai máy dùng chung). opt.config: luật của chủ phòng (khách online), giữ PENDING của mình cho ván offline sau. */
+function newGame(blank, opt = {}) {
+  if (opt.config) CONFIG = clone(opt.config);
+  else if (PENDING) { CONFIG = PENDING; PENDING = null; }
+  rng = mulberry32(opt.seed ?? randSeed());
   started = !blank;
   applyTheme();
   gameId++; clearTimeout(botTimer); botSeen.clear();
   B = Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => ({ p: null, res: null })));
   pieces = new Map(); nextId = 1;
-  FLIP = MODE.vs === "bot" && MODE.human === "black";
+  FLIP = MODE.vs !== "pvp" && MODE.human === "black";
   document.body.classList.toggle("flip", FLIP);
   buildBoardView();
   addPiece("K", "white", 0, 4);   // e1  (bàn trống lúc mới mở game vẫn có sẵn 2 Vua, chưa có tài nguyên)
@@ -668,7 +756,7 @@ function newGame(blank) {
   let i = 0;
   if (!blank) for (const k of RES) for (const s of spawnRes(k, CONFIG.startRes[k])) spawnFx.set(s.r + "," + s.c, 30 + (i++) * 14);
   spawnRing = false;
-  if (!blank) { const m0 = clone(MODE); logMsg(() => m0.vs === "bot" ? tr("l_new_bot", CNAME[m0.human], CNAME[opp(m0.human)], tr("lvl_" + m0.level)) : tr("l_new_pvp"), "sys"); }
+  if (!blank) { const m0 = clone(MODE); logMsg(() => m0.vs === "bot" ? tr("l_new_bot", CNAME[m0.human], CNAME[opp(m0.human)], tr("lvl_" + m0.level)) : m0.vs === "online" ? tr("l_new_online", CNAME[m0.human]) : tr("l_new_pvp"), "sys"); }
   render();
   if (!blank) scheduleBot();
 }
@@ -1025,28 +1113,219 @@ function botPlay(color, levelKey) {
 function botMove() { botPlay(turn, MODE.level); }
 
 
+/* ============================================================
+   CHƠI ONLINE (PeerJS: WebRTC nối thẳng hai trình duyệt, không cần game server)
+   Lockstep: khi bắt đầu ván, chủ phòng gửi seed + CONFIG, hai máy rải tài nguyên giống hệt nhau (rng có seed).
+   Mỗi lượt chỉ gửi nước đi/triệu hồi. Máy nhận kiểm tra hợp lệ (legalMoves/canSummon), chạy lại qua doMove/doSummon
+   (nên log, âm thanh, hiệu ứng như chơi thường), rồi so stateHash với máy gửi để phát hiện lệch.
+   Tin nhắn: hello (khách → chủ), start, mv, sm, rematch, bye, err.
+   ============================================================ */
+const NET_PROTO = 1;   // tăng số này mỗi khi đổi luật/giao thức, để hai bản game khác nhau không vào chung phòng
+const PEER_SRC = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
+const PEER_SRI = "sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR";
+const PEER_PREFIX = "summoningchess-";                      // ID trên server PeerJS công cộng = tiền tố + mã phòng
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", CODE_LEN = 5;   // bỏ 0/O, 1/I cho dễ đọc
+const NET = { peer: null, conn: null, role: null, code: "", playing: false, hostColor: "white", rm: { me: false, them: false }, gen: 0 };
+let CONFIG_OWN = null;   // luật Cân bằng của chính mình, cất lại khi vào phòng người khác (dùng luật chủ phòng)
+
+const normCode = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, CODE_LEN);
+const newCode = () => Array.from({ length: CODE_LEN }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join("");
+const netOpen = () => !!(NET.conn && NET.conn.open);
+const netSend = d => { if (netOpen()) NET.conn.send(d); };
+const stateHash = () => posKey() + "|" + turn + "|" + move + "|" + (over ? over.winner : "-");
+const inviteLink = code => location.href.split("#")[0] + "#room=" + code;
+function restoreOwnConfig() { if (CONFIG_OWN) { CONFIG = CONFIG_OWN; CONFIG_OWN = null; } }
+
+let peerLoading = null;
+function loadPeer() {   // chỉ tải PeerJS khi chọn chơi online, chơi offline không cần mạng
+  if (window.Peer) return Promise.resolve();
+  return peerLoading || (peerLoading = new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = PEER_SRC; s.integrity = PEER_SRI; s.crossOrigin = "anonymous";
+    s.onload = () => (window.Peer ? ok() : fail());
+    s.onerror = () => { peerLoading = null; s.remove(); fail(); };
+    document.head.appendChild(s);
+  }));
+}
+
+/* Hộp thoại phòng online: chờ đối thủ / đang kết nối / báo lỗi */
+function showNet(title, msg, opt = {}) {
+  $("#netTitle").textContent = title; $("#netMsg").textContent = msg;
+  $("#netCodeBox").hidden = !opt.code;
+  if (opt.code) { $("#netCode").textContent = opt.code; $("#netLink").value = inviteLink(opt.code); }
+  $("#netCancel").textContent = tr(opt.done ? "n_close" : "cancel");
+  $("#mNet").hidden = false;
+}
+
+/* Bắt đầu theo modeDraft đã chọn ở bảng Ván mới (hoặc mở từ link mời) */
+function startOnline() {
+  netClose(true); restoreOwnConfig();
+  MODE = clone(modeDraft); $("#mMode").hidden = true; $("#mRules").hidden = true;
+  newGame(true);                                   // bỏ ván đang chơi, bàn trống trong lúc chờ
+  if (MODE.net === "join") netJoin(MODE.code); else netHost();
+}
+async function netHost(tries = 0) {
+  const gen = ++NET.gen;
+  NET.role = "host"; NET.hostColor = MODE.human;
+  showNet(tr("n_title_host"), tr("n_connecting"));
+  try { await loadPeer(); } catch (e) { if (gen === NET.gen) netFail("n_err_lib"); return; }
+  if (gen !== NET.gen) return;
+  const code = newCode(), peer = new Peer(PEER_PREFIX + code);
+  NET.peer = peer; NET.code = code;
+  peer.on("open", () => { if (gen === NET.gen) showNet(tr("n_title_host"), tr("n_wait"), { code }); });
+  peer.on("connection", conn => {
+    if (gen !== NET.gen || NET.conn) {             // phòng đã có người: báo đầy rồi đóng
+      conn.on("open", () => { conn.send({ t: "err", code: "full" }); setTimeout(() => conn.close(), 500); });
+      return;
+    }
+    NET.conn = conn; bindConn(conn, gen);
+  });
+  peer.on("disconnected", () => {                   // mất kết nối tới server PeerJS trong lúc còn chờ: nối lại để khách vẫn tìm thấy phòng
+    if (gen === NET.gen && !NET.playing && !peer.destroyed) setTimeout(() => { if (gen === NET.gen && !peer.destroyed) peer.reconnect(); }, 1500);
+  });
+  peer.on("error", e => {
+    if (gen !== NET.gen) return;
+    if (e.type === "unavailable-id" && tries < 3) { peer.destroy(); NET.peer = null; netHost(tries + 1); return; }   // trùng mã phòng: tạo mã khác
+    netError(e);
+  });
+}
+async function netJoin(code) {
+  const gen = ++NET.gen;
+  NET.role = "guest"; NET.code = code;
+  showNet(tr("n_title_join"), tr("n_joining", code));
+  try { await loadPeer(); } catch (e) { if (gen === NET.gen) netFail("n_err_lib"); return; }
+  if (gen !== NET.gen) return;
+  const peer = new Peer(); NET.peer = peer;
+  peer.on("open", () => {
+    if (gen !== NET.gen) return;
+    const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+    NET.conn = conn; bindConn(conn, gen);
+    setTimeout(() => { if (gen === NET.gen && !NET.playing) netFail("n_err_timeout"); }, 25000);
+  });
+  peer.on("error", e => { if (gen === NET.gen) netError(e); });
+}
+function bindConn(conn, gen) {
+  conn.on("open", () => { if (gen === NET.gen && NET.role === "guest") conn.send({ t: "hello", v: NET_PROTO }); });
+  conn.on("data", d => { if (gen === NET.gen) onNetData(d); });
+  conn.on("close", () => { if (gen === NET.gen && NET.conn === conn) onNetLost(); });
+  conn.on("error", () => { if (gen === NET.gen && NET.conn === conn) onNetLost(); });
+}
+function beginOnlineGame() {
+  NET.playing = true; NET.rm = { me: false, them: false };
+  for (const id of ["#mNet", "#mMode", "#mRules", "#mSettings"]) $(id).hidden = true;
+}
+function hostStartGame(color) {   // chủ phòng chia màu, chốt luật, tạo seed rồi báo khách
+  NET.hostColor = color;
+  if (PENDING) { CONFIG = PENDING; PENDING = null; }
+  const seed = randSeed();
+  netSend({ t: "start", v: NET_PROTO, seed, config: CONFIG, color: opp(color) });
+  MODE.human = color; beginOnlineGame(); newGame(false, { seed });
+}
+function onNetData(d) {
+  if (!d || typeof d !== "object") return;
+  switch (d.t) {
+    case "hello":
+      if (NET.role !== "host" || NET.playing) return;
+      if (d.v !== NET_PROTO) { netSend({ t: "err", code: "version" }); const c = NET.conn; NET.conn = null; setTimeout(() => c.close(), 500); return; }
+      return hostStartGame(NET.hostColor);
+    case "start":
+      if (NET.role !== "guest") return;
+      if (d.v !== NET_PROTO) return netFail("n_err_version");
+      if (!CONFIG_OWN) CONFIG_OWN = CONFIG;
+      MODE.human = d.color === "black" ? "black" : "white";
+      beginOnlineGame(); newGame(false, { seed: d.seed >>> 0, config: d.config });
+      return;
+    case "mv": return onRemoteMove(d);
+    case "sm": return onRemoteSummon(d);
+    case "rematch":
+      if (!over || NET.rm.them) return;
+      NET.rm.them = true;
+      if (NET.role === "host" && NET.rm.me) return hostStartGame(opp(NET.hostColor));
+      logMsg(() => tr("l_rm_them"), "sys"); overDismissed = false; render();
+      return;
+    case "bye": return onNetLost();
+    case "err": return netFail(d.code === "full" ? "n_err_full" : d.code === "version" ? "n_err_version" : "n_err_desync");
+  }
+}
+/* Nước đi của đối thủ: kiểm tra lại bằng luật của máy mình rồi mới chạy */
+function onRemoteMove(d) {
+  const pc = started && !over && isRemote(turn) && inb(d.fr, d.fc) ? B[d.fr][d.fc].p : null;
+  const mv = pc && pc.color === turn ? legalMoves(pc).find(m => m.r === d.r && m.c === d.c) : null;
+  if (!mv) return netDesync();
+  doMove(pc, mv);
+  if (d.h !== stateHash()) netDesync();
+}
+function onRemoteSummon(d) {
+  const ok = started && !over && isRemote(turn) && SUMMONABLE.includes(d.type) && canSummon(turn, d.type) && summonCells(turn).some(c => c.r === d.r && c.c === d.c);
+  if (!ok) return netDesync();
+  doSummon(d.type, d.r, d.c);
+  if (d.h !== stateHash()) netDesync();
+}
+/* Nước đi của mình: chạy như thường, chơi online thì gửi cho đối thủ kèm mã trạng thái sau nước đi */
+function playMove(pc, mv) {
+  const fr = pc.r, fc = pc.c;
+  doMove(pc, mv);
+  if (MODE.vs === "online") netSend({ t: "mv", fr, fc, r: mv.r, c: mv.c, h: stateHash() });
+}
+function playSummon(t, r, c) {
+  doSummon(t, r, c);
+  if (MODE.vs === "online") netSend({ t: "sm", type: t, r, c, h: stateHash() });
+}
+function requestRematch() {
+  if (NET.rm.me) return;
+  NET.rm.me = true; netSend({ t: "rematch" });
+  if (NET.role === "host" && NET.rm.them) return hostStartGame(opp(NET.hostColor));   // đổi màu quân mỗi ván
+  renderOver();
+}
+function netDesync() { netSend({ t: "err", code: "desync" }); netFail("n_err_desync"); }
+function netError(e) {
+  const type = (e && e.type) || "";
+  if (netOpen()) { console.warn("PeerJS:", type, e); return; }   // đã nối P2P xong: lỗi với server signaling không ảnh hưởng ván
+  if (type === "peer-unavailable") return netFail("n_err_nopeer", NET.code);
+  netFail("n_err_net", type || String(e));
+}
+function netFail(key, arg) {
+  const midGame = NET.playing && started && !over;
+  netClose(false);
+  if (midGame) { over = { winner: null, move, aborted: true }; logMsg(() => tr("st_aborted"), "sys"); render(); }
+  showNet(tr("n_title_err"), tr(key, arg), { done: true });
+}
+function onNetLost() {
+  if (NET.role === "host" && !NET.playing) { NET.conn = null; return; }   // khách thoát lúc còn ở sảnh: chủ phòng chờ tiếp
+  netClose(false);
+  if (started && !over) over = { winner: MODE.human, move, left: true };
+  logMsg(() => tr("l_left"), "sys"); render();
+}
+function netClose(bye) {
+  NET.gen++;                                      // mọi sự kiện của kết nối cũ từ giờ bị bỏ qua
+  if (bye) try { netSend({ t: "bye" }); } catch (e) {}
+  const peer = NET.peer, conn = NET.conn;
+  NET.peer = NET.conn = null; NET.playing = false; NET.rm = { me: false, them: false };
+  if (peer || conn) setTimeout(() => { try { if (conn) conn.close(); } catch (e) {} try { if (peer) peer.destroy(); } catch (e) {} }, bye ? 400 : 0);
+}
+
 /* ---------- TƯƠNG TÁC ---------- */
 function select(pc) { sel = pc.id; moves = legalMoves(pc); summon = null; sumTargets = []; render(); }
 function cancelAll() { sel = null; moves = []; summon = null; sumTargets = []; render(); }
 
 function clickCell(r, c) {
-  if (!started || over || isBot(turn)) return;
+  if (!started || over || !isLocal(turn)) return;
   const cell = B[r][c];
   if (summon) {
-    if (sumTargets.some(t => t.r === r && t.c === c)) return doSummon(summon, r, c);
+    if (sumTargets.some(t => t.r === r && t.c === c)) return playSummon(summon, r, c);
     if (cell.p && cell.p.color === turn) return select(cell.p);
     return cancelAll();
   }
   if (sel) {
     const mv = moves.find(m => m.r === r && m.c === c);
-    if (mv) return doMove(pieces.get(sel), mv);
+    if (mv) return playMove(pieces.get(sel), mv);
     if (cell.p && cell.p.color === turn) return cell.p.id === sel ? cancelAll() : select(cell.p);
     return cancelAll();
   }
   if (cell.p && cell.p.color === turn) select(cell.p);
 }
 function onSummonClick(color, t) {
-  if (over || color !== turn || isBot(color) || !canSummon(color, t)) return;
+  if (over || color !== turn || !isLocal(color) || !canSummon(color, t)) return;
   if (summon === t) return cancelAll();
   summon = t; sumTargets = summonCells(color); sel = null; moves = []; render();
 }
@@ -1133,7 +1412,7 @@ function renderBoard() {
   }
 }
 function clickable(r, c) {
-  if (!started || isBot(turn)) return false;
+  if (!started || !isLocal(turn)) return false;
   const cell = B[r][c];
   if (summon) return sumTargets.some(t => t.r === r && t.c === c) || !!(cell.p && cell.p.color === turn);
   if (sel) return moves.some(m => m.r === r && m.c === c) || !!(cell.p && cell.p.color === turn);
@@ -1150,10 +1429,11 @@ function buildPanel(color) {
 }
 function renderPanels() {
   for (const color of ["white", "black"]) {
-    const p = $("#panel-" + color), active = started && !over && turn === color, canAct = active && !isBot(color);
+    const p = $("#panel-" + color), active = started && !over && turn === color, canAct = active && isLocal(color);
     p.classList.toggle("active", active);
-    p.classList.toggle("botside", MODE.vs === "bot" && isBot(color));   // mobile: khối của máy chỉ hiện số tài nguyên
-    $(".role", p).textContent = MODE.vs === "bot" ? (isBot(color) ? tr("role_bot", tr("lvl_" + MODE.level)) : tr("role_you")) : "";
+    p.classList.toggle("botside", isBot(color) || isRemote(color));   // mobile: khối của máy/đối thủ online chỉ hiện số tài nguyên
+    $(".role", p).textContent = MODE.vs === "bot" ? (isBot(color) ? tr("role_bot", tr("lvl_" + MODE.level)) : tr("role_you"))
+      : MODE.vs === "online" && started ? (isRemote(color) ? tr("role_opp") : tr("role_you")) : "";
     $(".badge", p).textContent = over ? (over.winner === color ? tr("bd_win") : "") : (active ? (isBot(color) ? tr("bd_think") : tr("bd_turn")) : tr("bd_wait"));
     for (const k of RES) {
       const c = $("#cnt-" + color + "-" + k), n = inv[color][k];
@@ -1171,17 +1451,18 @@ function renderPanels() {
   }
 }
 function renderStatus() {
-  $("#status .dot").className = "dot " + (over ? (over.winner || "draw") : turn) + (!over && isBot(turn) ? " think" : "");
+  $("#status .dot").className = "dot " + (over ? (over.winner || "draw") : turn) + (started && !over && !isLocal(turn) ? " think" : "");
   let t;
   if (!started) t = tr("st_notstarted");
-  else if (over) t = over.winner ? tr(over.mate ? "st_mate" : "st_win", CNAME[over.winner], pnT("K", opp(over.winner))) : tr("st_draw");
+  else if (over) t = over.aborted ? tr("st_aborted") : over.winner ? tr(over.left ? "st_left" : over.mate ? "st_mate" : "st_win", CNAME[over.winner], pnT("K", opp(over.winner))) : tr("st_draw");
   else {
     const who = CNAME[turn].toUpperCase();
     if (isBot(turn)) t = tr("st_bot", who);
+    else if (isRemote(turn)) t = tr("st_remote", who);
     else if (summon) t = tr("st_summon", who, PNAME[summon]);
     else if (sel) t = moves.length ? tr("st_sel", who, PNAME[pieces.get(sel).type]) : tr("st_nomove", who, PNAME[pieces.get(sel).type]);
     else t = tr("st_idle", who);
-    if (threat[turn] && !isBot(turn)) t += ` <span class="warn">${mate[turn] ? tr("w_mate") : tr("w_check")}</span>`;
+    if (threat[turn] && isLocal(turn)) t += ` <span class="warn">${mate[turn] ? tr("w_mate") : tr("w_check")}</span>`;
   }
   $("#statusText").innerHTML = t;
 }
@@ -1207,10 +1488,15 @@ function renderMid() {
 function renderOver() {
   const go = $("#gameover");
   if (!over || overDismissed) { go.hidden = true; return; }
-  if (go.hidden) sfx(!over.winner ? "draw" : MODE.vs === "bot" && over.winner !== MODE.human ? "lose" : "win", 250);   // vừa hiện popup kết thúc ván; trễ chút để nghe hết tiếng đi quân vừa rồi
+  if (go.hidden) sfx(!over.winner ? "draw" : MODE.vs !== "pvp" && over.winner !== MODE.human ? "lose" : "win", 250);   // vừa hiện popup kết thúc ván; trễ chút để nghe hết tiếng đi quân vừa rồi
   go.hidden = false;
-  $("#goTitle").textContent = over.winner ? (MODE.vs === "bot" ? (over.winner === MODE.human ? tr("go_you") : tr("go_bot")) : tr("go_side", CNAME[over.winner].toUpperCase())) : tr("go_draw");
-  $("#goSub").textContent = over.winner ? tr(over.mate ? "gs_mate" : "gs_win", pnT("K", opp(over.winner)), over.move) : tr("gs_draw");
+  $("#goTitle").textContent = over.aborted ? tr("go_aborted") : over.winner ? (MODE.vs === "bot" ? (over.winner === MODE.human ? tr("go_you") : tr("go_bot"))
+    : MODE.vs === "online" ? (over.winner === MODE.human ? tr("go_you") : tr("go_opp")) : tr("go_side", CNAME[over.winner].toUpperCase())) : tr("go_draw");
+  $("#goSub").textContent = over.aborted ? tr("gs_aborted") : over.left ? tr("gs_left", over.move) : over.winner ? tr(over.mate ? "gs_mate" : "gs_win", pnT("K", opp(over.winner)), over.move) : tr("gs_draw");
+  const rematch = MODE.vs === "online" && netOpen();   // online còn kết nối: nút chính thành "Chơi lại" (cả hai bấm thì bắt đầu, đổi màu quân)
+  $("#goNew").textContent = tr(rematch ? "go_rematch" : "b_new");
+  $("#goNew").disabled = rematch && NET.rm.me;
+  $("#goNet").textContent = !rematch ? "" : NET.rm.me ? tr("go_rm_wait") : NET.rm.them ? tr("go_rm_them") : "";
 }
 function render() {
   threat = { white: isThreatened("white"), black: isThreatened("black") };
@@ -1272,20 +1558,30 @@ function readSettings() {
 /* ---------- MODAL: CHẾ ĐỘ ---------- */
 let modeDraft = null;
 function syncMode() {
-  for (const [id, key] of [["#segVs", "vs"], ["#segSide", "human"], ["#segLevel", "level"], ["#segTheme", "theme"]])
+  for (const [id, key] of MODE_SEGS)
     document.querySelectorAll(id + " button").forEach(b => b.classList.toggle("on", b.dataset.v === modeDraft[key]));
-  const off = modeDraft.vs !== "bot";            // 2 người: vẫn hiện nhưng khoá, để popup không đổi kích thước
-  $("#botOpts").classList.toggle("off", off);
-  $("#botOpts").querySelectorAll("button").forEach(b => { b.disabled = off; });
+  // lựa chọn không dùng tới vẫn hiện nhưng khoá, để popup không đổi kích thước
+  const vs = modeDraft.vs, online = vs === "online", join = online && modeDraft.net === "join";
+  const sideOff = vs === "pvp" || join, levelOff = vs !== "bot";   // vào phòng người khác: chủ phòng chọn màu
+  $("#netOpts").classList.toggle("off", !online);
+  $("#segNet").querySelectorAll("button").forEach(b => { b.disabled = !online; });
+  $("#joinCode").disabled = !join; $("#joinCode").placeholder = tr("m_code_ph");
+  if (!$("#joinCode").value && modeDraft.code) $("#joinCode").value = modeDraft.code;
+  $("#netNote").textContent = tr(join ? "m_net_join" : "m_net_create");
+  $("#botOpts").classList.toggle("off", sideOff);
+  $("#segSide").querySelectorAll("button").forEach(b => { b.disabled = sideOff; });
+  $("#levelOpts").classList.toggle("off", levelOff && !sideOff);
+  $("#segLevel").querySelectorAll("button").forEach(b => { b.disabled = levelOff; });
   $("#levelNote").textContent = tr("lvln_" + modeDraft.level);
-  $("#modeStart").textContent = started && !over ? tr("m_forfeit") : tr("m_start");   // đang giữa ván thì bấm là đầu hàng ván hiện tại
+  $("#modeStart").textContent = online ? tr(join ? "m_join" : "m_create") : started && !over ? tr("m_forfeit") : tr("m_start");   // đang giữa ván thì bấm là đầu hàng ván hiện tại
   previewBlank();
 }
+const MODE_SEGS = [["#segVs", "vs"], ["#segNet", "net"], ["#segSide", "human"], ["#segLevel", "level"], ["#segTheme", "theme"]];
 /* Chỉ lúc mới mở game (chưa có ván nào): bàn cờ phía sau popup đổi theo lựa chọn theme và bên cầm quân. */
 function previewBlank() {
   if (started) return;
   MODE = clone(modeDraft); applyTheme();
-  FLIP = MODE.vs === "bot" && MODE.human === "black";
+  FLIP = (MODE.vs === "bot" || (MODE.vs === "online" && MODE.net === "create")) && MODE.human === "black";
   document.body.classList.toggle("flip", FLIP);
   buildBoardView(); render();
 }
@@ -1307,13 +1603,36 @@ document.querySelectorAll("#langSw button").forEach(b => b.addEventListener("cli
 
 /* ---------- SỰ KIỆN ---------- */
 $("#segTheme").innerHTML = Object.entries(THEMES).map(([k, t]) => `<button data-v="${k}"><span class="sw"><i style="background:${t.d}"></i><i style="background:${t.l}"></i></span>${t.name}</button>`).join("");
-for (const [id, key] of [["#segVs", "vs"], ["#segSide", "human"], ["#segLevel", "level"], ["#segTheme", "theme"]])
-  document.querySelectorAll(id + " button").forEach(b => b.addEventListener("click", () => { modeDraft[key] = b.dataset.v; syncMode(); }));
+for (const [id, key] of MODE_SEGS)
+  document.querySelectorAll(id + " button").forEach(b => b.addEventListener("click", () => {
+    modeDraft[key] = b.dataset.v; syncMode();
+    if (modeDraft.vs === "online" && modeDraft.net === "join" && (key === "net" || key === "vs")) $("#joinCode").focus();
+  }));
+$("#joinCode").addEventListener("input", e => { const v = normCode(e.target.value); if (e.target.value !== v) e.target.value = v; });
+$("#joinCode").addEventListener("keydown", e => { if (e.key === "Enter") $("#modeStart").click(); });
+$("#netCancel").addEventListener("click", () => { netClose(true); $("#mNet").hidden = true; if (!started) openMode(); });
+$("#netCopy").addEventListener("click", () => {
+  const inp = $("#netLink"), btn = $("#netCopy");
+  const done = () => { btn.textContent = tr("n_copied"); setTimeout(() => { btn.textContent = tr("n_copy"); }, 1500); };
+  const legacy = () => { inp.select(); try { document.execCommand("copy"); done(); } catch (e) {} };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, legacy); else legacy();
+});
+window.addEventListener("pagehide", () => { if (netOpen()) try { NET.conn.send({ t: "bye" }); } catch (e) {} });   // đóng tab: báo đối thủ ngay, không để họ chờ
 $("#modeCancel").addEventListener("click", () => {
   $("#mMode").hidden = true;
   if (!started) { returnToMode = true; openRules(); }      // quay lại Luật chơi; bấm "Đã hiểu" sẽ về lại bảng chọn chế độ
 });
-$("#modeStart").addEventListener("click", () => { MODE = clone(modeDraft); $("#mMode").hidden = true; newGame(); });
+$("#modeStart").addEventListener("click", () => {
+  if (modeDraft.vs === "online") {
+    if (modeDraft.net === "join") {
+      modeDraft.code = normCode($("#joinCode").value);
+      if (modeDraft.code.length !== CODE_LEN) { $("#netNote").textContent = tr("n_err_code"); $("#joinCode").focus(); return; }
+    }
+    return startOnline();
+  }
+  netClose(true); restoreOwnConfig();             // rời phòng online (nếu có), lấy lại luật Cân bằng của mình
+  MODE = clone(modeDraft); $("#mMode").hidden = true; newGame();
+});
 boardEl.addEventListener("click", e => { const p = cellFromEvent(e); if (p) clickCell(p.r, p.c); });
 boardEl.addEventListener("mousemove", e => {
   const p = cellFromEvent(e);
@@ -1325,13 +1644,20 @@ boardEl.addEventListener("mousemove", e => {
 boardEl.addEventListener("mouseleave", () => { hoverCell = null; renderBoard(); });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (!$("#mRules").hidden) $("#mRules").hidden = true;
+  if (!$("#mNet").hidden) $("#netCancel").click();
+  else if (!$("#mRules").hidden) $("#mRules").hidden = true;
   else if (!$("#mMode").hidden) { if (started) $("#mMode").hidden = true; }
   else if (!$("#mSettings").hidden) $("#mSettings").hidden = true;
   else if (sel || summon) cancelAll();
 });
-$("#btnNew").addEventListener("click", () => openMode());          // bấm Ván mới: chọn chế độ rồi mới bắt đầu
-$("#goNew").addEventListener("click", () => openMode());           // hết ván: mở bảng chọn chế độ rồi mới bắt đầu
+$("#btnNew").addEventListener("click", () => {                     // bấm Ván mới: chọn chế độ rồi mới bắt đầu
+  if (MODE.vs === "online" && netOpen() && over) { overDismissed = false; return renderOver(); }   // online đã hết ván: hiện lại bảng kết thúc có nút Chơi lại
+  openMode();
+});
+$("#goNew").addEventListener("click", () => {                      // hết ván: mở bảng chọn chế độ (online còn kết nối: mời chơi lại)
+  if (MODE.vs === "online" && netOpen()) return requestRematch();
+  openMode();
+});
 $("#goView").addEventListener("click", () => { overDismissed = true; renderOver(); });
 $("#btnRules").addEventListener("click", () => { returnToMode = false; openRules(); });
 let returnToMode = true;   // lần mở đầu (hoặc quay lại từ bảng chế độ): bấm "Đã hiểu" xong thì hiện bảng chọn chế độ
@@ -1346,13 +1672,19 @@ $("#setApply").addEventListener("click", () => {
   if (!started || over) { CONFIG = cfg; PENDING = null; fillRules(); render(); }   // không có ván nào đang chạy: áp dụng luôn
   else { PENDING = cfg; logMsg(() => tr("l_pending"), "sys"); render(); }          // đang giữa ván: để dành cho ván sau
 });
-document.querySelectorAll(".modal").forEach(m => m.addEventListener("mousedown", e => { if (e.target === m && !(m.id === "mMode" && !started)) m.hidden = true; }));
+document.querySelectorAll(".modal").forEach(m => m.addEventListener("mousedown", e => { if (e.target === m && m.id !== "mNet" && !(m.id === "mMode" && !started)) m.hidden = true; }));
 window.addEventListener("resize", fit);
 
 /* ---------- KHỞI ĐỘNG ---------- */
 (function init() {
   buildPanel("white"); buildPanel("black");
-  applyI18n(); fit(); newGame(true); openRules();
+  applyI18n(); fit(); newGame(true);
+  const room = normCode((location.hash.match(/room=([A-Za-z0-9]+)/) || [])[1]);
+  if (room.length === CODE_LEN) {                  // mở từ link mời: vào phòng luôn
+    try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {}
+    modeDraft = { ...clone(MODE), vs: "online", net: "join", code: room };
+    startOnline();
+  } else openRules();
   window.game = { get config() { return CONFIG; }, get mode() { return MODE; }, get state() { return { B, pieces, inv, turn, over, move, FLIP }; } };  // tiện debug ở console
 })();
 </script>
